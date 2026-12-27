@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08040a">
+<title>Glowing Lilies — Digital Bloom</title>
+<style>
+:root{--bg:#08040a;--pink:#ff68ad;--gold:#ffd6a4;--mint:#b9e7a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 45%,#21101f 0,#0b060d 42%,#050307 100%);color:#f8edf5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid #ffffff12;background:#08040a88;backdrop-filter:blur(14px);position:sticky;top:0;z-index:3}
+.brand{font-weight:800;letter-spacing:.18em;font-size:13px}.brand span{color:#ff8fbe}.nav{display:flex;gap:24px}.nav a{color:#c9b8c5;text-decoration:none;font-size:13px}.nav a:hover{color:white}
+main{max-width:1240px;margin:auto;padding:46px clamp(16px,4vw,54px) 70px}.hero{display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:center}
+.intro small{color:#ff9ac6;letter-spacing:.25em;text-transform:uppercase;font-size:10px;font-weight:700}.intro h1{font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.intro h1 em{font-style:normal;color:#ff91bd}.intro p{color:#b9aab8;max-width:510px;line-height:1.75;font-size:14px}
+.stage{position:relative;min-height:600px;border:1px solid #ffffff16;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#35142e 0,#170b1b 42%,#09060d 80%);box-shadow:0 25px 100px #0009,inset 0 0 80px #ff4e9b0a}
+canvas{display:block;width:100%;height:600px}.stage-label{position:absolute;left:24px;top:22px;font-size:10px;letter-spacing:.22em;color:#d8a9c3;text-transform:uppercase}.stage-footer{position:absolute;bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;color:#b99caf;font-size:10px;letter-spacing:.12em}
+.panel{border:1px solid #ffffff16;background:#110b14c9;border-radius:24px;padding:24px;margin-top:24px;backdrop-filter:blur(16px)}.panel h2{font-size:16px;margin:0 0 18px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.control label{display:flex;justify-content:space-between;color:#cbb9c8;font-size:12px;margin-bottom:10px}.control output{color:#ff9ac6;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#ff76b2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:1px solid #ffffff24;background:#ffffff0a;color:#f8eaf2;border-radius:999px;padding:11px 17px;font-size:12px;cursor:pointer;transition:.2s}.btn:hover{background:#ff6ba51e;border-color:#ff83b7}.btn.primary{background:linear-gradient(120deg,#f05b9c,#a94e91);border:0;color:white;font-weight:700}
+footer{text-align:center;color:#766675;font-size:11px;padding:28px;border-top:1px solid #ffffff10;letter-spacing:.12em}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.intro{padding:0 4px}.stage{min-height:480px}canvas{height:480px}.controls{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}.nav a{font-size:11px}}
+@media(max-width:430px){header{height:62px}.nav a:nth-child(2){display:none}.stage{border-radius:20px}canvas{height:420px}.controls{gap:14px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">GLOWING <span>LILIES</span></div><nav class="nav"><a href="#artwork">Artwork</a><a href="#studio">Studio</a><a href="#about">About</a></nav></header>
+<main>
+<section class="hero" id="artwork">
+<div class="intro"><small>Generative botanical art / No. 001</small><h1>A bloom<br>made of <em>light.</em></h1><p>An atmospheric digital interpretation of the lily — sculpted petals, soft neon radiance and drifting sparks. Shape the ambience and create a bloom of your own.</p></div>
+<div></div>
+</section>
+<section class="stage" aria-label="Animated glowing lily artwork">
+<div class="stage-label">Living artwork · 01</div><canvas id="art" width="900" height="900"></canvas>
+<div class="stage-footer"><span>DIAMOND ART / DIGITAL GARDEN</span><span id="status">ANIMATION ON</span></div>
+</section>
+<section class="panel" id="studio">
+<h2>Bloom studio</h2>
+<div class="controls">
+<div class="control"><label for="glow">Glow <output id="glowVal">78%</output></label><input id="glow" type="range" min="0" max="100" value="78"></div>
+<div class="control"><label for="spark">Sparkles <output id="sparkVal">65%</output></label><input id="spark" type="range" min="0" max="100" value="65"></div>
+<div class="control"><label for="motion">Motion <output id="motionVal">45%</output></label><input id="motion" type="range" min="0" max="100" value="45"></div>
+<div class="control"><label for="size">Bloom size <output id="sizeVal">90%</output></label><input id="size" type="range" min="55" max="120" value="90"></div>
+</div>
+<div class="actions"><button class="btn primary" id="download">Download artwork</button><button class="btn" id="toggle">Pause animation</button><button class="btn" id="reset">Reset settings</button><button class="btn" id="random">Surprise me</button></div>
+</section>
+<section class="panel" id="about"><h2>About this artwork</h2><p style="color:#b9aab8;font-size:13px;line-height:1.8;margin:0">A web-native recreation inspired by the supplied Python/Pygame artwork: two luminous pink lilies, a soft botanical silhouette, warm filaments and a field of tiny floating lights. This edition runs directly in your browser and adapts to mobile and desktop screens.</p></section>
+</main>
+<footer>GLOWING LILIES · DIGITAL BLOOM EXPERIENCE</footer>
+<script src="app.js"></script>
+</body></html>
